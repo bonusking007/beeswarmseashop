@@ -1,5 +1,5 @@
-local URL = "https://YOUR-SITE.vercel.app/api/player"
-local KEY = "YOUR_TRACKER_API_KEY"
+local URL = "https://beeswarmseashop-seashop-bss.vercel.app/api/player"
+local KEY = "bonuschin007"
 local DESCRIPTION = "กำลังฟาร์ม"
 if game.PlaceId ~= 1537690962 then return end
 if not game:IsLoaded() then game.Loaded:Wait() end
