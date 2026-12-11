@@ -19,10 +19,12 @@ export default async function handler(req,res){
  if(inventory&&old.inventory)for(let k of new Set([...Object.keys(inventory),...Object.keys(old.inventory)])){
  let n=(inventory[k]||0)-(old.inventory[k]||0);if(n)changes.push([k,n])
  }
- if(quests&&old.quests)for(let q of quests)if(q.ready&&!old.quests.some(t=>t.title===q.title&&t.ready))changes.push([q.title+' · พร้อมส่ง',null])
+ if(quests&&old.quests)for(let q of Object.values(quests))if(q.ready&&!Object.values(old.quests).some(t=>t.title===q.title&&t.ready))changes.push([q.title+' · พร้อมส่ง',null])
  }
  if(changes.length)logs.unshift({at,changes})
- let row={id,name:p.username.slice(0,2)+'***'+p.username.slice(-2),at,honey,pollen,capacity,bees,inventory,quests,hive,description,stickers,beequips,logs:logs.slice(0,20)}
+ const fresh=!old?.started||at-old.at>=60000
+ let started=fresh?at:old.started,base=fresh?honey:old.base
+ let row={started,base,id,name:p.username.slice(0,2)+'***'+p.username.slice(-2),at,honey,pollen,capacity,bees,inventory,quests,hive,description,stickers,beequips,logs:logs.slice(0,20)}
  await db(['HSET',key,id,JSON.stringify(row)]);res.json({ok:true})
  }catch{res.status(503).json({error:'Storage unavailable'})}
 }
